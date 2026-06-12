@@ -23,7 +23,7 @@ const register = async (req, { name, email, password }) => {
     throw apiError.conflict("Email already exists");
   }
 
-  const { rawToken, hashedToken } = token.generateVerificationToken();
+  // const { rawToken, hashedToken } = token.generateVerificationToken();
 
   let user = await User.create({
     name,
@@ -31,7 +31,8 @@ const register = async (req, { name, email, password }) => {
     password,
     avatar: avatarRes.url,
     publicId: avatarRes.publicId,
-    verificationToken: hashedToken,
+    isVerified: true
+    // verificationToken: hashedToken,
   });
 
   if (!user) {
@@ -39,24 +40,23 @@ const register = async (req, { name, email, password }) => {
   }
 
   // send an email to user to user with token: rawToken
-  try {
-    const userEmail = "hk5194557@gmail.com";
-    const msg = "verify email";
-    const html = `
-      <h1 style="color:blue;">Welcome 🎉</h1>
-      <p>Thank you for register verify Email Token :- <br> [ ${rawToken} ]</p>
-     `;
-    sendMail(userEmail, msg, html);
-  } catch (error) {
-    throw apiError.forbidden(
-      "something went wrong while sending email.",
-      error,
-    );
-  }
+  // try {
+  //   const userEmail = "hk5194557@gmail.com";
+  //   const msg = "verify email";
+  //   const html = `
+  //     <h1 style="color:blue;">Welcome 🎉</h1>
+  //     <p>Thank you for register verify Email Token :- <br> [ ${rawToken} ]</p>
+  //    `;
+  //   sendMail(userEmail, msg, html);
+  // } catch (error) {
+  //   throw apiError.forbidden(
+  //     "something went wrong while sending email.",
+  //     error,
+  //   );
+  // }
 
   const userObj = user.toObject();
   delete userObj.password;
-  delete userObj.verificationToken;
   return userObj;
 };
 
