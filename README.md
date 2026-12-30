@@ -1,4 +1,3 @@
-# Backend-Format
 # Task-Tracker-Project-Backend
 
 A REST API to manage personal tasks with user authentication.
